@@ -1,10 +1,10 @@
 import { gql } from '@apollo/client';
 import { SwapRouteType } from 'types';
 import {
-  transactionAttributes,
   pairAttributes,
-  smartSwapPairAttributes,
-  esdtAttributes
+  esdtAttributes,
+  transactionAttributes,
+  smartSwapPairAttributes
 } from '../attributes';
 
 const transactionsPlaceholder = 'TRANSACTIONS_PLACEHOLDER';
@@ -38,6 +38,7 @@ const swapString = `
       tokenInExchangeRateDenom
 
       amountOut
+      amountOutMin
       tokenOutID
       tokenOutPriceUSD
       tokenOutExchangeRateDenom
@@ -61,6 +62,7 @@ const swapString = `
         feeAmount
         feePercentage
         amountOut
+        amountOutMin
         tokenOutExchangeRateDenom
         tokenInExchangeRateDenom
         tokensPriceDeviationPercent

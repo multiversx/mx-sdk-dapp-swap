@@ -24,6 +24,7 @@ export interface PlatformFeeType {
 export interface SmartRouteType extends PlatformFeeType {
   source: string;
   amountOut: string;
+  amountOutMin: string;
   routes: RouteType[];
   tokenInExchangeRateDenom: string;
   tokenOutExchangeRateDenom: string;
@@ -37,6 +38,7 @@ export interface SwapRouteType {
   tokenInExchangeRateDenom: string;
 
   amountOut: string;
+  amountOutMin: string;
   tokenOutID: string;
   tokenOutPriceUSD: string;
   tokenOutExchangeRateDenom: string;
