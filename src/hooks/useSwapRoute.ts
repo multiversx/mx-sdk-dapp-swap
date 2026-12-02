@@ -153,6 +153,7 @@ export const useSwapRoute = ({
           tokensPriceDeviationPercent: 0,
 
           amountOut: amount ?? '0',
+          amountOutMin: amount ?? '0',
           tokenOutID: variables.tokenOutID,
           tokenOutPriceUSD: wrappedEgld?.price ?? '0',
           tokenOutExchangeRateDenom: '1',

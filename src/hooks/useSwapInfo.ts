@@ -49,8 +49,14 @@ export const useSwapInfo = ({
       return;
     }
 
-    const { swapType, smartSwap, amountOut, tokenOutID, tokenOutPriceUSD } =
-      activeRoute;
+    const {
+      swapType,
+      smartSwap,
+      amountOut,
+      amountOutMin,
+      tokenOutID,
+      tokenOutPriceUSD
+    } = activeRoute;
 
     const tokenRoutes = getTokenRoutes({ activeRoute });
 
@@ -60,11 +66,11 @@ export const useSwapInfo = ({
       .find(({ identifier }) => identifier === tokenOutID);
 
     const minimumReceived = calculateMinimumReceived({
-      tolerance,
       swapActionType,
       isFixedOutput: swapType === 1,
       secondTokenDecimals: secondToken?.decimals,
-      secondAmount: smartSwap?.amountOut ?? amountOut
+      secondAmount: smartSwap?.amountOut ?? amountOut,
+      amountOutMin: smartSwap?.amountOutMin ?? amountOutMin
     });
 
     const newReceivedUsdValue = new BigNumber(
